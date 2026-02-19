@@ -1,0 +1,62 @@
+{
+  "agent_name": "Equipment Status Agent",
+  "agent_id": "6996e709027870ab89c64bb9",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "EquipmentStatusResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "equipment_id": {
+            "type": "string",
+            "description": "Equipment identifier"
+          },
+          "equipment_name": {
+            "type": "string",
+            "description": "Name of the equipment"
+          },
+          "location": {
+            "type": "string",
+            "description": "Current location of equipment"
+          },
+          "status": {
+            "type": "string",
+            "description": "Operational status: Active, Inactive, Maintenance, In Transit"
+          },
+          "assigned_employee": {
+            "type": "string",
+            "description": "Employee assigned to the equipment"
+          },
+          "last_checkin": {
+            "type": "string",
+            "description": "Last check-in timestamp"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Summary or answer to the user query"
+          },
+          "details": {
+            "type": "string",
+            "description": "Additional details or context"
+          }
+        },
+        "required": [
+          "equipment_id",
+          "equipment_name",
+          "location",
+          "status",
+          "assigned_employee",
+          "last_checkin",
+          "summary",
+          "details"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

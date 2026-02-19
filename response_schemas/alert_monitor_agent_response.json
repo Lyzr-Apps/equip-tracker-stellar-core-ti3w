@@ -1,0 +1,28 @@
+{
+  "agent_name": "Alert Monitor Agent",
+  "agent_id": "6996e71f744b96afe6ba6abb",
+  "description": "Scans equipment data for status anomalies, missing check-ins, location discrepancies, and exception conditions. Composes and sends alert notifications to the engineering team via Slack.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "scan_timestamp": "string",
+    "total_alerts": "string",
+    "critical_count": "string",
+    "warning_count": "string",
+    "info_count": "string",
+    "alert_details": "string",
+    "summary": "string",
+    "slack_status": "string"
+  },
+  "example_response": {
+    "scan_timestamp": "When the scan was performed",
+    "total_alerts": "Total number of alerts found",
+    "critical_count": "Number of critical alerts",
+    "warning_count": "Number of warning alerts",
+    "info_count": "Number of info alerts",
+    "alert_details": "Detailed list of all alerts with equipment ID, type, severity, description, and recommended action",
+    "summary": "Executive summary of the scan results",
+    "slack_status": "Status of Slack notification delivery"
+  }
+}

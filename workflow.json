@@ -1,0 +1,73 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "equipment_status_agent",
+        "type": "Agent",
+        "label": "Equipment Status Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6996e709027870ab89c64bb9",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.3,
+        "capabilities": ["text"]
+      },
+      {
+        "id": "report_generator_agent",
+        "type": "Agent",
+        "label": "Report Generator Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6996e7093c3d09b6798f152e",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.4,
+        "capabilities": ["text", "file_output"]
+      },
+      {
+        "id": "alert_monitor_agent",
+        "type": "Agent",
+        "label": "Alert Monitor Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6996e71f744b96afe6ba6abb",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2,
+        "capabilities": ["text", "slack_integration"],
+        "tools": ["SLACK_CHAT_POST_MESSAGE", "SLACK_LIST_ALL_CHANNELS"],
+        "schedule": {
+          "schedule_id": "6996e725399dfadeac37b323",
+          "cron_expression": "0 7 * * *",
+          "timezone": "America/Chicago",
+          "description": "Daily at 7:00 AM CST"
+        }
+      },
+      {
+        "id": "scheduler_node",
+        "type": "Scheduler",
+        "label": "Scheduled: Daily at 7:00 AM CST",
+        "nodeCategory": "text"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Agent Response",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "equipment_status_agent" },
+      { "source": "input_node", "target": "report_generator_agent" },
+      { "source": "input_node", "target": "alert_monitor_agent" },
+      { "source": "equipment_status_agent", "target": "output_node" },
+      { "source": "report_generator_agent", "target": "output_node" },
+      { "source": "alert_monitor_agent", "target": "output_node" },
+      { "source": "scheduler_node", "target": "alert_monitor_agent" }
+    ]
+  }
+}

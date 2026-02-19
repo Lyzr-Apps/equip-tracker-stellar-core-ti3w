@@ -1,0 +1,72 @@
+{
+  "agent_name": "Report Generator Agent",
+  "agent_id": "6996e7093c3d09b6798f152e",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": true,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "ReportGeneratorResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "report_title": {
+            "type": "string",
+            "description": "Title of the report"
+          },
+          "report_type": {
+            "type": "string",
+            "description": "Type: Daily, Weekly, or Custom"
+          },
+          "date_range": {
+            "type": "string",
+            "description": "Date range covered"
+          },
+          "executive_summary": {
+            "type": "string",
+            "description": "Key highlights and metrics"
+          },
+          "location_summary": {
+            "type": "string",
+            "description": "Equipment grouped by location/zone"
+          },
+          "status_breakdown": {
+            "type": "string",
+            "description": "Equipment counts and lists by status"
+          },
+          "employee_assignments": {
+            "type": "string",
+            "description": "Employee to equipment assignment details"
+          },
+          "operational_indicators": {
+            "type": "string",
+            "description": "Utilization rates and operational metrics"
+          },
+          "exceptions": {
+            "type": "string",
+            "description": "Anomalies and flags detected"
+          },
+          "generated_at": {
+            "type": "string",
+            "description": "Timestamp of report generation"
+          }
+        },
+        "required": [
+          "report_title",
+          "report_type",
+          "date_range",
+          "executive_summary",
+          "location_summary",
+          "status_breakdown",
+          "employee_assignments",
+          "operational_indicators",
+          "exceptions",
+          "generated_at"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "agent_name": "Report Generator Agent",
+  "agent_id": "6996e7093c3d09b6798f152e",
+  "description": "Generates consolidated equipment tracking reports including location summaries, status breakdowns, employee assignments, and operational indicators. Outputs structured PDF report replacing manual Excel entry.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "report_type": "string",
+    "date_range": "string",
+    "executive_summary": "string",
+    "location_summary": "string",
+    "status_breakdown": "string",
+    "employee_assignments": "string",
+    "operational_indicators": "string",
+    "exceptions": "string",
+    "generated_at": "string"
+  },
+  "example_response": {
+    "report_title": "Title of the report",
+    "report_type": "Type: Daily, Weekly, or Custom",
+    "date_range": "Date range covered",
+    "executive_summary": "Key highlights and metrics",
+    "location_summary": "Equipment grouped by location/zone",
+    "status_breakdown": "Equipment counts and lists by status",
+    "employee_assignments": "Employee to equipment assignment details",
+    "operational_indicators": "Utilization rates and operational metrics",
+    "exceptions": "Anomalies and flags detected",
+    "generated_at": "Timestamp of report generation"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

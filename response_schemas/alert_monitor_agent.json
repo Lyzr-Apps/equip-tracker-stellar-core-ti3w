@@ -1,0 +1,75 @@
+{
+  "agent_name": "Alert Monitor Agent",
+  "agent_id": "6996e71f744b96afe6ba6abb",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schedule": {
+    "schedule_id": "6996e725399dfadeac37b323",
+    "cron_expression": "0 7 * * *",
+    "timezone": "America/Chicago",
+    "description": "Daily at 7:00 AM CST"
+  },
+  "tools": [
+    {
+      "tool_name": "slack",
+      "tool_source": "composio",
+      "actions": ["SLACK_CHAT_POST_MESSAGE", "SLACK_LIST_ALL_CHANNELS"]
+    }
+  ],
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AlertMonitorResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "scan_timestamp": {
+            "type": "string",
+            "description": "When the scan was performed"
+          },
+          "total_alerts": {
+            "type": "string",
+            "description": "Total number of alerts found"
+          },
+          "critical_count": {
+            "type": "string",
+            "description": "Number of critical alerts"
+          },
+          "warning_count": {
+            "type": "string",
+            "description": "Number of warning alerts"
+          },
+          "info_count": {
+            "type": "string",
+            "description": "Number of info alerts"
+          },
+          "alert_details": {
+            "type": "string",
+            "description": "Detailed list of all alerts with equipment ID, type, severity, description, and recommended action"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Executive summary of the scan results"
+          },
+          "slack_status": {
+            "type": "string",
+            "description": "Status of Slack notification delivery"
+          }
+        },
+        "required": [
+          "scan_timestamp",
+          "total_alerts",
+          "critical_count",
+          "warning_count",
+          "info_count",
+          "alert_details",
+          "summary",
+          "slack_status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

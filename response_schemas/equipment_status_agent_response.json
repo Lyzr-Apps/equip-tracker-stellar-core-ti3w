@@ -1,0 +1,28 @@
+{
+  "agent_name": "Equipment Status Agent",
+  "agent_id": "6996e709027870ab89c64bb9",
+  "description": "Conversational agent that answers queries about equipment locations, operational status, and employee assignments. Processes equipment data to provide instant lookups and summaries.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "equipment_id": "string",
+    "equipment_name": "string",
+    "location": "string",
+    "status": "string",
+    "assigned_employee": "string",
+    "last_checkin": "string",
+    "summary": "string",
+    "details": "string"
+  },
+  "example_response": {
+    "equipment_id": "Equipment identifier",
+    "equipment_name": "Name of the equipment",
+    "location": "Current location of equipment",
+    "status": "Operational status: Active, Inactive, Maintenance, In Transit",
+    "assigned_employee": "Employee assigned to the equipment",
+    "last_checkin": "Last check-in timestamp",
+    "summary": "Summary or answer to the user query",
+    "details": "Additional details or context"
+  }
+}
