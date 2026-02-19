@@ -34,20 +34,20 @@
       "node_id": "alert_monitor_agent",
       "agent_id": "6996e71f744b96afe6ba6abb",
       "name": "Alert Monitor Agent",
-      "description": "Scans equipment data for status anomalies, missing check-ins, location discrepancies, and exception conditions. Composes and sends alert notifications to the engineering team via Slack.",
+      "description": "Scans equipment data for status anomalies, missing check-ins, location discrepancies, and exception conditions. Composes and sends alert notifications to the engineering team via Outlook email.",
       "model": "gpt-4.1",
       "provider": "openai",
       "temperature": 0.2,
       "top_p": 1,
       "agent_type": "json",
-      "capabilities": ["text", "slack_integration"],
+      "capabilities": ["text", "outlook_integration"],
       "file_output": false,
       "has_tools": true,
       "tools": [
         {
-          "tool_name": "slack",
+          "tool_name": "outlook",
           "tool_source": "composio",
-          "actions": ["SLACK_CHAT_POST_MESSAGE", "SLACK_LIST_ALL_CHANNELS"]
+          "actions": ["OUTLOOK_SEND_EMAIL", "OUTLOOK_LIST_CONTACTS"]
         }
       ]
     }
@@ -60,7 +60,7 @@
       "cron_expression": "0 7 * * *",
       "timezone": "America/Chicago",
       "description": "Daily at 7:00 AM CST",
-      "message": "Run daily equipment alert scan. Check all equipment records for status anomalies, missing check-ins, location discrepancies, and maintenance overdue items. Send consolidated alert summary to Slack.",
+      "message": "Run daily equipment alert scan. Check all equipment records for status anomalies, missing check-ins, location discrepancies, and maintenance overdue items. Send consolidated alert summary via Outlook email.",
       "is_active": true,
       "max_retries": 2,
       "retry_delay": 300

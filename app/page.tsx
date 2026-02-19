@@ -22,7 +22,7 @@ const ALERT_SCHEDULE_ID = '6996e725399dfadeac37b323'
 const AGENTS_INFO = [
   { id: EQUIPMENT_STATUS_AGENT_ID, name: 'Equipment Status Agent', purpose: 'Query equipment location, status, and assignments' },
   { id: REPORT_GENERATOR_AGENT_ID, name: 'Report Generator Agent', purpose: 'Generate PDF tracking reports with analysis' },
-  { id: ALERT_MONITOR_AGENT_ID, name: 'Alert Monitor Agent', purpose: 'Scan for exceptions and send Slack alerts' },
+  { id: ALERT_MONITOR_AGENT_ID, name: 'Alert Monitor Agent', purpose: 'Scan for exceptions and send Outlook email alerts' },
 ]
 
 type ScreenKey = 'dashboard' | 'reports' | 'alerts' | 'settings'
@@ -76,7 +76,7 @@ interface AlertScanData {
   info_count?: string
   alert_details?: string
   summary?: string
-  slack_status?: string
+  email_status?: string
 }
 
 // ============================================================================
@@ -141,7 +141,7 @@ const SAMPLE_ALERT_RESPONSE: AlertScanData = {
   info_count: '3',
   alert_details: '### Critical Alerts\n\n1. **EQ-009 - Vacuum Truck 4:** No check-in for 46 hours. Last location: Zone A - Wellpad 1. Recommended action: Dispatch field crew for physical verification.\n\n2. **EQ-003 - Compressor 8:** Maintenance window exceeded by 12 hours. Recommended action: Escalate to maintenance supervisor.\n\n### Warning Alerts\n\n3. **EQ-006 - Excavator 9:** Geofence exit during transit. Currently between Zone A and Zone C.\n\n4. **EQ-004 - Drill Rig 3:** Fuel level at 15%. Estimated 4 hours remaining.\n\n5. **EQ-001 - Pump Unit 47:** Abnormal vibration on bearing 2. Trend increasing over last 6 hours.\n\n### Info Alerts\n\n6. **EQ-011 - Boom Truck 7:** Scheduled maintenance in progress.\n7. **EQ-005 - Generator Set 15:** 5,000 hour runtime milestone reached.\n8. **EQ-012 - Skid Steer 14:** Operator shift change completed.',
   summary: 'Scan complete. 8 alerts detected: 2 critical requiring immediate action, 3 warnings for monitoring, and 3 informational notices. Critical items: Vacuum Truck 4 missing check-in and Compressor 8 maintenance overdue.',
-  slack_status: 'Alert summary posted to #ops-alerts channel successfully.',
+  email_status: 'Alert summary email sent to ops-team@company.com successfully via Outlook.',
 }
 
 // ============================================================================
@@ -747,8 +747,8 @@ function ReportsScreen({ sampleMode, sessionId, agentActivity }: { sampleMode: b
 function AlertsScreen({ sampleMode, sessionId, agentActivity }: { sampleMode: boolean; sessionId: string | null; agentActivity: ReturnType<typeof useLyzrAgentEvents> }) {
   const [loading, setLoading] = useState(false)
   const [alertScanResult, setAlertScanResult] = useState<AlertScanData | null>(null)
-  const [slackChannel, setSlackChannel] = useState('#ops-alerts')
-  const [showSlackInput, setShowSlackInput] = useState(false)
+  const [recipientEmail, setRecipientEmail] = useState('ops-team@company.com')
+  const [showEmailInput, setShowEmailInput] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [severityFilter, setSeverityFilter] = useState<string>('all')
   const [statusMsg, setStatusMsg] = useState<string | null>(null)
@@ -760,8 +760,8 @@ function AlertsScreen({ sampleMode, sessionId, agentActivity }: { sampleMode: bo
   const infoCount = MOCK_ALERTS.filter(a => a.severity === 'info').length
 
   const handleRunScan = useCallback(async () => {
-    if (!slackChannel.trim()) {
-      setShowSlackInput(true)
+    if (!recipientEmail.trim()) {
+      setShowEmailInput(true)
       return
     }
     setLoading(true)
@@ -773,14 +773,14 @@ function AlertsScreen({ sampleMode, sessionId, agentActivity }: { sampleMode: bo
     if (sampleMode) {
       await new Promise(r => setTimeout(r, 2000))
       setAlertScanResult(SAMPLE_ALERT_RESPONSE)
-      setStatusMsg('Alert scan complete. Results posted to Slack.')
+      setStatusMsg('Alert scan complete. Results sent via Outlook email.')
       setLoading(false)
       agentActivity.setProcessing(false)
       return
     }
 
     try {
-      const prompt = `Run an equipment alert scan. Check all equipment for exceptions including: missing check-ins (>24 hours), maintenance overdue, geofence violations, low fuel, and anomalies. Send the alert summary to Slack channel ${slackChannel}.`
+      const prompt = `Run an equipment alert scan. Check all equipment for exceptions including: missing check-ins (>24 hours), maintenance overdue, geofence violations, low fuel, and anomalies. Send the alert summary via Outlook email to ${recipientEmail}.`
       const result = await callAIAgent(prompt, ALERT_MONITOR_AGENT_ID, { session_id: sessionId ?? undefined })
       const parsed = parseAgentResponse(result)
       if (parsed) {
@@ -795,7 +795,7 @@ function AlertsScreen({ sampleMode, sessionId, agentActivity }: { sampleMode: bo
       setLoading(false)
       agentActivity.setProcessing(false)
     }
-  }, [slackChannel, sampleMode, sessionId, agentActivity])
+  }, [recipientEmail, sampleMode, sessionId, agentActivity])
 
   return (
     <div className="h-full overflow-y-auto p-4 space-y-4">
@@ -827,25 +827,25 @@ function AlertsScreen({ sampleMode, sessionId, agentActivity }: { sampleMode: bo
         </div>
       </div>
 
-      {/* Slack Channel + Scan Button */}
+      {/* Email Recipient + Scan Button */}
       <div className="flex items-center gap-2 flex-wrap">
-        {showSlackInput ? (
+        {showEmailInput ? (
           <div className="flex items-center gap-2">
-            <label className="text-xs text-muted-foreground whitespace-nowrap">Slack Channel:</label>
+            <label className="text-xs text-muted-foreground whitespace-nowrap">Send To:</label>
             <input
-              type="text"
-              value={slackChannel}
-              onChange={e => setSlackChannel(e.target.value)}
-              placeholder="#ops-alerts"
-              className="h-8 w-48 px-2 text-sm bg-input border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+              type="email"
+              value={recipientEmail}
+              onChange={e => setRecipientEmail(e.target.value)}
+              placeholder="ops-team@company.com"
+              className="h-8 w-56 px-2 text-sm bg-input border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
             />
           </div>
         ) : (
           <button
-            onClick={() => setShowSlackInput(true)}
+            onClick={() => setShowEmailInput(true)}
             className="text-xs text-muted-foreground hover:text-foreground transition-colors"
           >
-            Channel: {slackChannel}
+            Recipient: {recipientEmail}
           </button>
         )}
         <button
@@ -875,10 +875,10 @@ function AlertsScreen({ sampleMode, sessionId, agentActivity }: { sampleMode: bo
               {renderMarkdown(alertScanResult.alert_details)}
             </div>
           )}
-          {alertScanResult.slack_status && (
+          {alertScanResult.email_status && (
             <div className="flex items-center gap-2 pt-2 border-t border-border text-xs text-muted-foreground">
               <FiMessageSquare className="w-3.5 h-3.5 text-emerald-400" />
-              {alertScanResult.slack_status}
+              {alertScanResult.email_status}
             </div>
           )}
         </div>
@@ -905,7 +905,7 @@ function AlertsScreen({ sampleMode, sessionId, agentActivity }: { sampleMode: bo
 // ============================================================================
 
 function SettingsScreen() {
-  const [slackChannelSetting, setSlackChannelSetting] = useState('#ops-alerts')
+  const [recipientEmailSetting, setRecipientEmailSetting] = useState('ops-team@company.com')
   const [thresholdHours, setThresholdHours] = useState('24')
   const [fuelThreshold, setFuelThreshold] = useState('20')
   const [savedMsg, setSavedMsg] = useState<string | null>(null)
@@ -970,7 +970,7 @@ function SettingsScreen() {
       const stored = localStorage.getItem('eq_tracker_prefs')
       if (stored) {
         const parsed = JSON.parse(stored)
-        if (parsed.slackChannel) setSlackChannelSetting(parsed.slackChannel)
+        if (parsed.recipientEmail) setRecipientEmailSetting(parsed.recipientEmail)
         if (parsed.thresholdHours) setThresholdHours(parsed.thresholdHours)
         if (parsed.fuelThreshold) setFuelThreshold(parsed.fuelThreshold)
       }
@@ -1016,7 +1016,7 @@ function SettingsScreen() {
   const handleSavePrefs = useCallback(() => {
     try {
       localStorage.setItem('eq_tracker_prefs', JSON.stringify({
-        slackChannel: slackChannelSetting,
+        recipientEmail: recipientEmailSetting,
         thresholdHours,
         fuelThreshold,
       }))
@@ -1026,23 +1026,23 @@ function SettingsScreen() {
     } catch {
       setSavedMsg('Could not save preferences.')
     }
-  }, [slackChannelSetting, thresholdHours, fuelThreshold])
+  }, [recipientEmailSetting, thresholdHours, fuelThreshold])
 
   return (
     <div className="h-full overflow-y-auto p-4 space-y-4 max-w-3xl">
       <h2 className="text-lg font-semibold text-foreground">Settings</h2>
 
-      {/* Slack Configuration */}
+      {/* Outlook Email Configuration */}
       <div className="bg-card border border-border p-4 space-y-3">
-        <h3 className="text-sm font-semibold text-foreground">Slack Configuration</h3>
-        <p className="text-xs text-muted-foreground">Configure the Slack channel where alert notifications will be delivered.</p>
+        <h3 className="text-sm font-semibold text-foreground">Outlook Email Configuration</h3>
+        <p className="text-xs text-muted-foreground">Configure the recipient email address where alert notifications will be delivered via Outlook.</p>
         <div>
-          <label className="text-xs font-medium text-muted-foreground block mb-1">Channel Name</label>
+          <label className="text-xs font-medium text-muted-foreground block mb-1">Recipient Email</label>
           <input
-            type="text"
-            value={slackChannelSetting}
-            onChange={e => setSlackChannelSetting(e.target.value)}
-            placeholder="#ops-alerts"
+            type="email"
+            value={recipientEmailSetting}
+            onChange={e => setRecipientEmailSetting(e.target.value)}
+            placeholder="ops-team@company.com"
             className="w-full max-w-xs h-8 px-3 text-sm bg-input border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
           />
         </div>

@@ -38,8 +38,8 @@
         "model": "gpt-4.1",
         "provider": "openai",
         "temperature": 0.2,
-        "capabilities": ["text", "slack_integration"],
-        "tools": ["SLACK_CHAT_POST_MESSAGE", "SLACK_LIST_ALL_CHANNELS"],
+        "capabilities": ["text", "outlook_integration"],
+        "tools": ["OUTLOOK_SEND_EMAIL", "OUTLOOK_LIST_CONTACTS"],
         "schedule": {
           "schedule_id": "6996e725399dfadeac37b323",
           "cron_expression": "0 7 * * *",

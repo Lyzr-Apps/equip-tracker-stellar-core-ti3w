@@ -12,9 +12,9 @@
   },
   "tools": [
     {
-      "tool_name": "slack",
+      "tool_name": "outlook",
       "tool_source": "composio",
-      "actions": ["SLACK_CHAT_POST_MESSAGE", "SLACK_LIST_ALL_CHANNELS"]
+      "actions": ["OUTLOOK_SEND_EMAIL", "OUTLOOK_LIST_CONTACTS"]
     }
   ],
   "response_schema": {
@@ -53,9 +53,9 @@
             "type": "string",
             "description": "Executive summary of the scan results"
           },
-          "slack_status": {
+          "email_status": {
             "type": "string",
-            "description": "Status of Slack notification delivery"
+            "description": "Status of Outlook email notification delivery"
           }
         },
         "required": [
@@ -66,7 +66,7 @@
           "info_count",
           "alert_details",
           "summary",
-          "slack_status"
+          "email_status"
         ],
         "additionalProperties": false
       }
